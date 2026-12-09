@@ -160,6 +160,9 @@ namespace ObjetosPerdidosUCB.Services.Service
             await _unitOfWork.ReclamoRepository.Delete(id);
         }
 
-       
+        public async Task<IEnumerable<Reclamo>> GetReclamosPendientesAsync(uint idObjeto)
+        {
+            return await _unitOfWork.ReclamoRepository.GetReclamosPendientesAsync(idObjeto);
+        }
     }
 }

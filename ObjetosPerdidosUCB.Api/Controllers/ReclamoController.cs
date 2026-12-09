@@ -8,6 +8,7 @@ using ObjetosPerdidosUCB.Core.Enums;
 using ObjetosPerdidosUCB.Core.Excepctions;
 using ObjetosPerdidosUCB.Core.Interfaces;
 using ObjetosPerdidosUCB.Core.QueryFilters;
+using ObjetosPerdidosUCB.Infrastructure.Repositories;
 using ObjetosPerdidosUCB.Services.Interfaces;
 using ObjetosPerdidosUCB.Services.Validators.Reclamos;
 using System.Security.Claims;
@@ -113,8 +114,17 @@ namespace ObjetosPerdidosUCB.Api.Controllers
             if (!uint.TryParse(idClaim, out var idAdmin))
                 return Unauthorized();
 
-          //  reclamo.Estado = dto.Estado;
-            // reclamo.Observacion = dto.Observacion;
+            if (dto.Estado == "aprobado")
+            {
+                var reclamos = await _reclamoService.GetReclamosPendientesAsync(reclamo.IdObjeto);
+
+                for (var reclamo : reclamos//para recorrer uno por uno la lista de reclamos no estoy segura de como hacerlo
+                    {
+                    await _reclamoService.UpdateReclamo(reclamo.Id, "rechazado", "el dueño reclamo este objeto", idAdmin);
+                }
+
+                return Ok(new { message = "Otros reclamos del objeto rechazados." });
+            }
 
             try
             {

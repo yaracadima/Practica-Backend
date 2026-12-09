@@ -2,6 +2,7 @@
 using ObjetosPerdidosUCB.Core.Entities;
 using ObjetosPerdidosUCB.Core.Interfaces;
 using ObjetosPerdidosUCB.Infrastructure.Data;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace ObjetosPerdidosUCB.Infrastructure.Repositories
 {
@@ -34,6 +35,9 @@ namespace ObjetosPerdidosUCB.Infrastructure.Repositories
                 r.Estado == "pendiente");
         }
 
-      
+        public async Task<IEnumerable<Reclamo>> GetReclamosPendientesAsync(uint idObjeto)
+        {
+            return await _context.Reclamos.Where(x => x.IdObjeto == idObjeto && x.Estado == "pendiente").ToListAsync();
+        }
     }
 }

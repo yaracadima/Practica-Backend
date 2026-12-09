@@ -15,5 +15,6 @@ namespace ObjetosPerdidosUCB.Services.Interfaces
         Task DeleteReclamo(uint objeto);
         Task UpdateReclamo(uint idReclamo, string estado, string? observacion, uint idUsuarioAdmin);
         Task MarcarEntregadoAsync(uint idReclamo, uint idUsuarioAdmin);
+        Task<IEnumerable<Reclamo>> GetReclamosPendientesAsync(uint idObjeto);
     }
 }
