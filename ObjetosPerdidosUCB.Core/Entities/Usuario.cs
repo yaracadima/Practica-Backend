@@ -9,6 +9,8 @@ public partial class Usuario : BaseEntity
 
     public string CorreoElectronico { get; set; } = null!;
 
+    public string Telefono { get; set; } = null!;
+
     public string Rol { get; set; } = null!;
 
     public bool Estado { get; set; } = true;

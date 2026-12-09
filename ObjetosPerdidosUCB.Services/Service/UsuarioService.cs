@@ -34,11 +34,17 @@ namespace ObjetosPerdidosUCB.Services.Interfaces
 
         public async Task InsertUsuario(Usuario usuario)
         {
+            if (usuario.Telefono.Length() != 8)
+                throw new BusinessException("El numero de telefono debe tener 8 digitos.", HttpStatusCode.NotFound);
+
             await _unitOfWork.UsuarioRepository.Add(usuario);
         }
 
         public async Task UpdateUsuario(Usuario usuario)
         {
+            if (usuario.Telefono.Length() != 8)
+                throw new BusinessException("El numero de telefono debe tener 8 digitos.", HttpStatusCode.NotFound);
+
             await _unitOfWork.UsuarioRepository.Update(usuario);
         }
 

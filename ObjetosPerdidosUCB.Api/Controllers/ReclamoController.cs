@@ -118,7 +118,7 @@ namespace ObjetosPerdidosUCB.Api.Controllers
             {
                 await _reclamoService.UpdateReclamo(id, dto.Estado, dto.Observacion, idAdmin);
 
-                if (dto.Estado == "aprobado")
+                if (string.Equals(dto.Estado, "aprobado", StringComparison.OrdinalIgnoreCase))
                 {
                     var reclamos = await _reclamoService.GetReclamosPendientesAsync(reclamo.IdObjeto);
 
@@ -148,8 +148,7 @@ namespace ObjetosPerdidosUCB.Api.Controllers
             return Ok(new { message = "Objeto marcado como entregado." });
         }
 
-        [Authorize(Roles = nameof(RoleType.Usuario))]
-        [HttpPut("dto/mapper/mis-reclamos")]
+        [HttpGet("dto/mapper/mis-reclamos")]
         public async Task<IActionResult> MisReclamos()
         {
             string? idClaim = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
@@ -157,8 +156,9 @@ namespace ObjetosPerdidosUCB.Api.Controllers
             if (!uint.TryParse(idClaim, out var idUsuario))
                 return Unauthorized();
 
-            await _reclamoService.GetReclamosByUsuarioAsync(idUsuario);
-            return Ok();
+            var reclamos = _reclamoService.GetReclamosByUsuarioAsync(idUsuario);
+            var reclamosDto = _mapper.Map<IEnumerable<ReclamoDto>>(reclamos);
+            return Ok(new ApiResponse<IEnumerable<ReclamoDto>>(reclamosDto));
         }
     }
 }
