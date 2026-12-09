@@ -18,6 +18,7 @@ namespace ObjetosPerdidosUCB.Infrastructure.Data.Configurations
             entity.Property(e => e.Nombre).HasColumnName("nombre").HasMaxLength(100);
             entity.Property(e => e.Contrasena).HasColumnName("contrasena").HasMaxLength(255);
             entity.Property(e => e.CorreoElectronico).HasColumnName("correoElectronico").HasMaxLength(150);
+            entity.Property(e => e.Telefono).HasColumnName("telefono").HasMaxLength(8).IsRequired(false);
             entity.Property(e => e.Rol).HasColumnName("rol").HasMaxLength(30);
             entity.Property(e => e.Estado).HasColumnName("estado");
             

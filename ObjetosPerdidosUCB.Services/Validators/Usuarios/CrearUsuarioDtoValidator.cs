@@ -24,6 +24,10 @@ namespace ObjetosPerdidosUCB.Services.Validators.Usuarios
                 .Must(c => c.EndsWith(DominioInstitucional, StringComparison.OrdinalIgnoreCase))
                     .WithMessage($"Solo se permiten correos institucionales ({DominioInstitucional}).");
 
+            RuleFor(x => x.Telefono)
+                .MaximumLength(8).WithMessage("El telefono no puede exceder los 8 digitos.")
+                .MinimumLength(8).WithMessage("El telefono no puede tener menos de 8 digitos.");
+
             RuleFor(x => x.Contrasena)
                 .NotEmpty().WithMessage("La contraseña es obligatoria.")
                 .MinimumLength(8).WithMessage("La contraseña debe tener al menos 8 caracteres.")
