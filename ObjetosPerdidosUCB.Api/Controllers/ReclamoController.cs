@@ -114,21 +114,19 @@ namespace ObjetosPerdidosUCB.Api.Controllers
             if (!uint.TryParse(idClaim, out var idAdmin))
                 return Unauthorized();
 
-            if (dto.Estado == "aprobado")
-            {
-                var reclamos = await _reclamoService.GetReclamosPendientesAsync(reclamo.IdObjeto);
-
-                for (var reclamo : reclamos//para recorrer uno por uno la lista de reclamos no estoy segura de como hacerlo
-                    {
-                    await _reclamoService.UpdateReclamo(reclamo.Id, "rechazado", "el dueño reclamo este objeto", idAdmin);
-                }
-
-                return Ok(new { message = "Otros reclamos del objeto rechazados." });
-            }
-
             try
             {
                 await _reclamoService.UpdateReclamo(id, dto.Estado, dto.Observacion, idAdmin);
+
+                if (dto.Estado == "aprobado")
+                {
+                    var reclamos = await _reclamoService.GetReclamosPendientesAsync(reclamo.IdObjeto);
+
+                    foreach (var reclamoPendiente in reclamos)
+                    {
+                        await _reclamoService.UpdateReclamo(reclamoPendiente.Id, "rechazado", "el dueño reclamo este objeto", idAdmin);
+                    }
+                }
                 return Ok(new { message = "Reclamo actualizado correctamente." });
             }
             catch (BusinessException ex)
@@ -148,6 +146,19 @@ namespace ObjetosPerdidosUCB.Api.Controllers
 
             await _reclamoService.MarcarEntregadoAsync(id, idAdmin);
             return Ok(new { message = "Objeto marcado como entregado." });
+        }
+
+        [Authorize(Roles = nameof(RoleType.Usuario))]
+        [HttpPut("dto/mapper/mis-reclamos")]
+        public async Task<IActionResult> MisReclamos()
+        {
+            string? idClaim = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+            if (!uint.TryParse(idClaim, out var idUsuario))
+                return Unauthorized();
+
+            await _reclamoService.GetReclamosByUsuarioAsync(idUsuario);
+            return Ok();
         }
     }
 }

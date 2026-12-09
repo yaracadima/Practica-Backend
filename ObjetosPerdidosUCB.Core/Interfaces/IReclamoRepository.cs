@@ -9,6 +9,7 @@ namespace ObjetosPerdidosUCB.Core.Interfaces
         Task<bool> ExistsPendienteAsync(uint idObjeto, uint idUsuario);
 
         Task<IEnumerable<Reclamo>> GetReclamosPendientesAsync(uint idObjeto);
+        Task<IEnumerable<Reclamo>> GetReclamosByUsuarioAsync(uint idUsuario);
     }
 }
 

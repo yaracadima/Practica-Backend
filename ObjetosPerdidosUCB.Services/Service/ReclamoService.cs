@@ -151,6 +151,8 @@ namespace ObjetosPerdidosUCB.Services.Service
                     "El objeto no existe.",
                     HttpStatusCode.NotFound);
 
+            objeto.Detalle.FechaEntrega = DateOnly.FromDateTime(DateTime.Today);
+
             objeto.Estado = false;
 
             await _unitOfWork.ObjetoRepository.UpdateObjetoAsync(objeto);
@@ -163,6 +165,11 @@ namespace ObjetosPerdidosUCB.Services.Service
         public async Task<IEnumerable<Reclamo>> GetReclamosPendientesAsync(uint idObjeto)
         {
             return await _unitOfWork.ReclamoRepository.GetReclamosPendientesAsync(idObjeto);
+        }
+
+        public async Task<IEnumerable<Reclamo>> GetReclamosByUsuarioAsync(uint idUsuario)
+        {
+            return await _unitOfWork.ReclamoRepository.GetReclamosByUsuarioAsync(idUsuario);
         }
     }
 }

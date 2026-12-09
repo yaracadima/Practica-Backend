@@ -39,5 +39,10 @@ namespace ObjetosPerdidosUCB.Infrastructure.Repositories
         {
             return await _context.Reclamos.Where(x => x.IdObjeto == idObjeto && x.Estado == "pendiente").ToListAsync();
         }
+
+        public async Task<IEnumerable<Reclamo>> GetReclamosByUsuarioAsync(uint idUsuario)
+        {
+            return await _context.Reclamos.Where(x => x.IdUsuario == idUsuario).ToListAsync();
+        }
     }
 }
